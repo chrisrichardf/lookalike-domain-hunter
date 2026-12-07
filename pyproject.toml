@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lookalike-domain-hunter"
+version = "1.0.0"
+description = "Find typosquat and phishing lookalikes of a brand domain and check which ones are live."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []  # standard library only
+
+[project.optional-dependencies]
+mx = ["dnspython>=2.4"]           # mail-server (MX) lookups
+screenshots = ["playwright>=1.40"] # then run: playwright install chromium
+dev = ["pytest>=7"]
+
+[project.scripts]
+hunter = "hunter.cli:main"
+
+[tool.setuptools]
+packages = ["hunter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
