@@ -37,7 +37,7 @@ Each domain gets a **0–100 risk score** with the reasons spelled out, and is l
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/lookalike-domain-hunter
+git clone https://github.com/chrisrichardf/lookalike-domain-hunter
 cd lookalike-domain-hunter
 pip install -e .            # no dependencies; Python 3.10+
 
@@ -66,6 +66,19 @@ Useful options:
 ```
 
 `pip install -e ".[mx]"` adds MX (mail server) lookups via dnspython.
+
+**Windows: `hunter` is not recognized?** pip installs `hunter.exe` into Python's `Scripts` folder, which is often not on PATH (pip prints a warning naming the folder). Either add that folder to your user PATH and open a new terminal, or run the module directly, which always works:
+
+```powershell
+python -m hunter paytm.com --check
+```
+
+## Run the tests
+
+```bash
+pip install -e ".[dev]"     # installs pytest
+pytest -q                   # 39 tests, fully offline
+```
 
 ## Project structure
 
